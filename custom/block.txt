@@ -1,1 +1,16 @@
 # One exact domain or +.suffix per line; only verified ad domains.
+
+# D3ward report 2026-12-03: selected ad/analytics endpoints, not whole business domains.
+ssl.google-analytics.com
+pixel.facebook.com
+ads-sg.tiktok.com
+analytics-sg.tiktok.com
+trk.pinterest.com
+identify.hotjar.com
+script.hotjar.com
+insights.hotjar.com
+cdn.mouseflow.com
+api.mouseflow.com
+upload.luckyorange.net
+cs.luckyorange.net
+api.luckyorange.net

@@ -1,10 +1,16 @@
 # Personal AdBlock
 
-自用 FlClash / Mihomo 去广告规则。首版复用 AWAvenue 纯广告域名规则，本地补充及白名单默认留空。
+自用 FlClash / Mihomo 去广告规则。v1.1.0 使用 AWAvenue No.Unwelcome（广告及隐私追踪，排除额外干扰项），并增加经过筛选的实测广告/追踪域名。
 
 ## 使用方法
 
-订阅地址（首次发布后生效）：https://raw.githubusercontent.com/putao0513/Personal-AdBlock/main/dist/adblock.yaml
+FlClash 覆写脚本（推荐唯一入口）：https://raw.githubusercontent.com/putao0513/Personal-AdBlock/main/flclash_script.js
+
+地区识别支持中英文、大小写、国旗和国家代码；日本优选默认排首，香港/台湾/新加坡供普通日常自动测速，其他有效节点均可在 AI专用 中手选（不代表所有地区都具备 AI 服务资格）。未识别节点保留。仅含 provider 或混合 provider 的配置不重构分组。
+
+规则集方式与脚本方式二选一，不要重复绑定。
+
+独立规则订阅地址：https://raw.githubusercontent.com/putao0513/Personal-AdBlock/main/dist/adblock.yaml
 
 FlClash 规则集名称 PersonalAdBlock，behavior domain，format yaml，type http，interval 86400；附加规则 `RULE-SET,PersonalAdBlock,REJECT` 放在广泛分流及 MATCH 前。使用规则模式，保留原订阅与节点。若有误拦截先停用附加规则。
 

@@ -1,10 +1,10 @@
-"""Build a conservative Mihomo domain rule-provider from AWAvenue ads-only."""
+"""Build a conservative Mihomo domain rule-provider from AWAvenue ads + privacy (No.Unwelcome)."""
 import re
 import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = 'https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Clash-Only.Ads.yaml'
+SOURCE = 'https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Clash-No.Unwelcome.yaml'
 DOMAIN = re.compile(r'(?:\+\.)?(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\Z')
 
 def normalize(s):
