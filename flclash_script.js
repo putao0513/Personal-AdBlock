@@ -64,7 +64,7 @@ function main(config) {
 
 function rebuildGroups(config) {
   const info = /剩余流量|剩餘流量|距离下次重置|距離下次重置|套餐到期|过期时间|過期時間|官网|官網|网址|網址|Traffic|Expire|Reset|请更新订阅/i;
-  const costly = /(?:[2-9]|[1-9]\d+)(?:\.\d+)?\s*(?:倍|[xX×](?![a-z]))|倍消耗|原生-直连/i;
+  const costly = /(?:^|[^\d.])(?:[2-9]|[1-9]\d+)(?:\.\d+)?\s*(?:倍|[xX×](?![a-z]))|原生-直连/i;
   const regions = [
     ['JP','🇯🇵 日本优选',/🇯🇵/,/日本|东京|東京|大阪|名古屋|福冈|福岡|埼玉|横滨|橫濱|\b(?:Japan|Tokyo|Osaka|Nagoya|Fukuoka|Yokohama|Saitama)\b/i,/JP/],
     ['US','🇺🇸 美国优选',/🇺🇸/,/美国|美國|洛杉矶|洛杉磯|纽约|紐約|西雅图|西雅圖|旧金山|舊金山|\b(?:United[\s_-]*States|America|Los[\s_-]*Angeles|San[\s_-]*Jose|Seattle|New[\s_-]*York|San[\s_-]*Francisco|Dallas|Chicago)\b/i,/USA?/],
