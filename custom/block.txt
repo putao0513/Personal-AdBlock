@@ -1,0 +1,1 @@
+# One exact domain or +.suffix per line; only verified ad domains.
