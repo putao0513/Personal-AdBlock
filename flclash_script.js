@@ -1,4 +1,4 @@
-// FlClash Personal-AdBlock integration v1.2.0
+// FlClash Personal-AdBlock integration v1.2.1
 // Based on the complete phone script provided by the owner; original Gist retained for AI rule source.
 function main(config) {
   rebuildGroups(config);
@@ -87,7 +87,7 @@ function rebuildGroups(config) {
   // Preserve existing provider-backed groups and routing when proxy names are not enumerable.
   if (!valid.length || (config['proxy-providers'] && Object.keys(config['proxy-providers']).length)) return;
   const classify = name => {
-    const n = name.normalize('NFKC').replace(/([a-z])(?=\d)/gi,'$1 ');
+    const n = name.normalize('NFKC').replace(/[_]+/g,' ').replace(/([a-z])(?=\d)/gi,'$1 ');
     const flags=regions.filter(r=>r[2].test(n));
     if(flags.length===1)return flags[0][0];
     if(flags.length>1)return 'OTHER';
