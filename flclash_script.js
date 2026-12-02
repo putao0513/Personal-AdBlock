@@ -1,4 +1,4 @@
-// FlClash Personal-AdBlock integration v1.1.0
+// FlClash Personal-AdBlock integration v1.2.0
 // Based on the complete phone script provided by the owner; original Gist retained for AI rule source.
 function main(config) {
   rebuildGroups(config);
@@ -100,19 +100,47 @@ function rebuildGroups(config) {
   const buckets=new Map();
   for(const n of valid){const id=classify(n);if(!buckets.has(id))buckets.set(id,[]);buckets.get(id).push(n);}
   const url='http://www.gstatic.com/generate_204';
-  const group=(name,nodes,hidden=true)=>({name,type:'url-test',url,interval:300,tolerance:50,lazy:false,hidden,proxies:nodes});
-  const sub=regions.filter(r=>buckets.has(r[0])).map(r=>group(r[1],buckets.get(r[0])));
-  if(buckets.has('OTHER'))sub.push(group('🌐 未分类节点',buckets.get('OTHER')));
+  const auto=(name,nodes)=>({name,type:'url-test',url,interval:300,tolerance:50,lazy:false,hidden:true,proxies:nodes});
+  const select=(name,proxies)=>({name,type:'select',hidden:false,proxies:Array.from(new Set(proxies))});
+  const visible=[],automatic=[],regionNames=new Map();
+  const occupied=new Set(raw.map(p=>p&&p.name).filter(Boolean));
+  // Avoid collisions with real proxy names for generated regional groups.
+  const uniqueName=(base)=>{
+    let name=base,i=2;
+    while(occupied.has(name))name=base+' ('+(i++)+')';
+    occupied.add(name);
+    return name;
+  };
+  // Fixed business group names must not collide with proxy names.
+  if(['🤖 AI专用','🚀 普通日常','🎯 全球直连'].some(n=>occupied.has(n)))return;
+  for(const n of ['🤖 AI专用','🚀 普通日常','🎯 全球直连'])occupied.add(n);
+  const addRegion=(id,label,nodes)=>{
+    if(!nodes||!nodes.length)return;
+    const name=uniqueName(label);
+    const autoName=uniqueName(label+' · 自动');
+    automatic.push(auto(autoName,nodes));
+    visible.push(select(name,[autoName,...nodes]));
+    regionNames.set(id,name);
+  };
+  for(const r of regions)addRegion(r[0],r[1],buckets.get(r[0]));
+  addRegion('OTHER','🌐 未分类节点',buckets.get('OTHER'));
+  const available=Array.from(regionNames.values());
+  // AI choices are regional selectors only. Keep HK/MO/unknown in daily
+  // unless no preferred region exists. This is a routing preference, not a
+  // claim of AI service availability for any node or country.
+  const aiCodes=['JP','US','KR','SG','TW','IN','FR','IT','MY','GB','DE','CA','AU'];
+  const ai=aiCodes.map(id=>regionNames.get(id)).filter(Boolean);
   const dailyCodes=['HK','TW','SG'];
-  const preferred=sub.filter(g=>!regions.some(r=>dailyCodes.includes(r[0])&&r[1]===g.name));
-  const daily=dailyCodes.flatMap(id=>buckets.get(id)||[]);
-  const orderedGroups=[...preferred,...sub.filter(g=>!preferred.includes(g))];
-  // All valid individual nodes remain selectable. Japan is first when available.
-  const allOrdered=[...regions.flatMap(r=>buckets.get(r[0])||[]),...(buckets.get('OTHER')||[])];
+  const preferredDaily=dailyCodes.flatMap(id=>buckets.get(id)||[]);
+  const dailyNodes=preferredDaily.length?preferredDaily:valid;
+  const dailyAuto=uniqueName('⚡ 日常自动优选');
+  automatic.push(auto(dailyAuto,dailyNodes));
+  const dailyRegions=[...dailyCodes.map(id=>regionNames.get(id)).filter(Boolean),...available];
   config['proxy-groups']=[
-    {name:'🤖 AI专用',type:'select',proxies:Array.from(new Set([...orderedGroups.map(g=>g.name),...allOrdered]))},
-    {...group('🚀 普通日常',daily.length?daily:valid,false)},
-    {name:'🎯 全球直连',type:'select',proxies:['DIRECT']},
-    ...sub
+    select('🤖 AI专用',ai.length?ai:available),
+    select('🚀 普通日常',[dailyAuto,...dailyRegions]),
+    select('🎯 全球直连',['DIRECT']),
+    ...visible,
+    ...automatic
   ];
 }
