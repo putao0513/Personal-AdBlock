@@ -26,3 +26,19 @@ FlClash 规则集名称 PersonalAdBlock，behavior domain，format yaml，type h
 ## 来源与许可
 
 规则衍生自 [AWAvenue Ads Rule](https://github.com/TG-Twilight/AWAvenue-Ads-Rule)，保留上游原始快照、版权及许可。修改为本地白名单过滤、增补和去重。生成规则及构建源按 GPL-3.0 提供，见 LICENSE。真机兼容性需验证。
+
+## V2.0 双端域名规则（候选版）
+
+同一 AWAvenue 快照、自定义黑白名单及去重逻辑生成两种客户端格式；不更改代理分组、DNS、原 Gist 或现有 Android 入口。
+
+- Android / Mihomo：原 `dist/adblock.yaml`（domain / yaml，24 小时刷新）。
+- iOS / Quantumult X：`dist/adblock-qx.list`，添加到「分流资源」/ `[filter_remote]`，策略 reject，先确保覆盖范围及原白名单，避免与其他广告资源重复绑定。
+- `dist/manifest.json` 记录规则数、构建版本、源及文件 SHA-256。
+- 测试分支订阅：将 Raw URL 中的 main 替换为 v2-dual-client；合并前不要使用 main 上新增文件地址。
+- 离线复现：`python3 -m unittest discover -s scripts -v && python3 scripts/build.py --offline`。
+- PR 只运行离线构建校验；main 计划任务北京时间 03:37 在线更新，成功才发布两端及清单。构建失败不发布；保留原数量保护。
+- 第三方规则来源、能力边界和验收：[兼容性矩阵](docs/compatibility.md)。重写保持独立实验，[高德与其他应用](modules/README.md)。
+
+## V2.2 FlClash 开屏实验合集
+
+[一键订阅](https://raw.githubusercontent.com/putao0513/Personal-AdBlock/v2-dual-client/modules/testing/v2.1/startup-all.conf)（五款应用、八条候选）。仅用于 MITM 模块，不替代基础域名规则；保留原高德模块。[使用及回退说明](modules/testing/v2.1/README.md)。

@@ -1,0 +1,113 @@
+{
+  "version": "2.2-testing",
+  "modules": [
+    {
+      "id": "taobao-guide-splash",
+      "app": "淘宝",
+      "host": "guide-acs.m.taobao.com",
+      "path": "/gw/mtop.taobao.wireless.home.splash.awesome.get",
+      "mtop_version": true,
+      "source": "https://gist.github.com/SimpleMaxR/2e93127c2d666cd3d89ffc985f6fa150",
+      "target": "主 App 开屏候选；新增端点",
+      "verify": "搜索、购物车、订单"
+    },
+    {
+      "id": "goofish-expose-acs",
+      "app": "闲鱼",
+      "host": "acs.m.goofish.com",
+      "path": "/gw/mtop.idle.ad.expose",
+      "mtop_version": true,
+      "source": "https://github.com/ddgksf2013/Rewrite/blob/master/AdBlock/GoofishAds.conf",
+      "target": "广告曝光端点；新增，未必移除广告",
+      "verify": "聊天、搜索、订单"
+    },
+    {
+      "id": "goofish-expose-gacs",
+      "app": "闲鱼",
+      "host": "g-acs.m.goofish.com",
+      "path": "/gw/mtop.idle.ad.expose",
+      "mtop_version": true,
+      "source": "https://github.com/ddgksf2013/Rewrite/blob/master/AdBlock/GoofishAds.conf",
+      "target": "广告曝光端点备用主机；新增，未必移除广告",
+      "verify": "聊天、搜索、订单"
+    },
+    {
+      "id": "pdd-yangkeduo-splash",
+      "app": "拼多多",
+      "host": "api.yangkeduo.com",
+      "path": "/api/cappuccino/splash",
+      "source": "modules/testing/pdd.conf",
+      "target": "已有开屏端点，单主机隔离",
+      "verify": "搜索、商品详情、物流"
+    },
+    {
+      "id": "pdd-pinduoduo-splash",
+      "app": "拼多多",
+      "host": "api.pinduoduo.com",
+      "path": "/api/cappuccino/splash",
+      "source": "modules/testing/pdd.conf",
+      "target": "已有开屏端点，备用主机隔离",
+      "verify": "搜索、商品详情、物流"
+    },
+    {
+      "id": "rednote-splash",
+      "app": "小红书",
+      "host": "edith.xiaohongshu.com",
+      "path": "/api/sns/{version}/system_service/splash_config",
+      "source": "modules/testing/rednote.conf",
+      "target": "已有端点，收紧路径边界",
+      "verify": "笔记、搜索、私信；启动图和启动耗时"
+    },
+    {
+      "id": "meituan-mall-splash",
+      "app": "美团",
+      "host": "mall.meituan.com",
+      "path": "/api/c/homepage/splash",
+      "source": "modules/testing/meituan.conf",
+      "target": "已有商城端点，收紧路径边界",
+      "verify": "商城、外卖订单"
+    },
+    {
+      "id": "meituan-wm-openscreen",
+      "app": "美团外卖",
+      "host": "wmapi.meituan.com",
+      "path": "/api/v7/openscreen",
+      "source": "https://github.com/ceadmond/Rewrite/blob/main/chongxie.conf",
+      "target": "旧公开 HTTP 端点的 HTTPS 候选；新增，安卓是否使用待抓包",
+      "verify": "店铺、购物车、下单前页面、配送"
+    },
+    {
+      "id": "goofish-splash-acs",
+      "app": "闲鱼",
+      "host": "acs.m.goofish.com",
+      "path": "/gw/mtop.{mtop_service}.splash.ads",
+      "mtop_version": true,
+      "source": "modules/testing/goofish.conf",
+      "target": "历史开屏路径收紧，仅匹配服务名及可选版本",
+      "verify": "聊天、搜索、商品详情、订单"
+    },
+    {
+      "id": "goofish-splash-gacs",
+      "app": "闲鱼",
+      "host": "g-acs.m.goofish.com",
+      "path": "/gw/mtop.{mtop_service}.splash.ads",
+      "mtop_version": true,
+      "source": "modules/testing/goofish.conf",
+      "target": "历史开屏路径收紧，仅匹配服务名及可选版本",
+      "verify": "聊天、搜索、商品详情、订单"
+    }
+  ],
+  "bundle": {
+    "name": "startup-all.conf",
+    "ids": [
+      "taobao-guide-splash",
+      "pdd-yangkeduo-splash",
+      "pdd-pinduoduo-splash",
+      "rednote-splash",
+      "meituan-mall-splash",
+      "meituan-wm-openscreen",
+      "goofish-splash-acs",
+      "goofish-splash-gacs"
+    ]
+  }
+}

@@ -18,3 +18,17 @@
 ## 维护
 
 参考 [墨鱼](https://github.com/ddgksf2013/Rewrite/tree/master/AdBlock) 的 AmapAds、GoofishAds，[BlueGrave](https://github.com/BlueGrave/Surge/blob/master/Module/WhiteList.sgmodule) 的开屏路径、fmz200 小红书规则及社区美团商城、淘系开屏路径。仅按端点独立编写，未引入整包。域名库按原计划更新，实验规则手动审核。记录应用版本、冷启动次数、命中与功能异常即可，勿上传原始日志或个人信息。
+
+## V2.0 高德历史状态（2026-12-23）
+
+- 既有 V2-A / A1 / B 与 V3（ai、center、m5-zb、amap-aos-info-nogw）模块全部原样保留。
+- 用户历史反馈：最后一轮首页广告消失，历史行程正常且不再提示网络异常；其余广告未完成。历史称 V3-D，但当前基线无此文件名，尚不能将反馈绑定到具体文件或 SHA。
+- 在用户确认具体导入地址前，不升级任何高德模块至 stable，不合并高德主机范围，不将高德纳入其他应用合集。
+- reject-200 为 HTTP 200 空内容，reject-dict 为 HTTP 200 空 JSON 对象；两者不可默认等价。
+
+## V2.1 独立候选
+见 [八个独立候选及验收步骤](testing/v2.1/README.md)。全部处于 testing，不能替代旧高德模块。未验证的重写不进入稳定订阅。
+
+## V2.2 一键开屏合集
+
+[FlClash 实验订阅](https://raw.githubusercontent.com/putao0513/Personal-AdBlock/v2-dual-client/modules/testing/v2.1/startup-all.conf)：五款应用、八条开屏候选。不含高德和曝光-only 候选；旧独立模块仅为排查备用。
