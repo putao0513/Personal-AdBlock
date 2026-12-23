@@ -2,7 +2,27 @@
 
 基线 main: 8b329a6c52a24a520a516de9d6a8fb84f6970c7f。2026-12-23。
 Gist: https://gist.github.com/putao0513/0315d7189e7812c030c71bc0997c7db9
-历史会话已记录其脱敏配置中启用广告终结者、墨鱼白名单、通用开屏、高德、闲鱼、微信小程序、哔哩哔哩、网易云音乐、微博、知乎等规则及 Maasea YouTube 规则。本轮 Gist 直读失败，具体 URL、最新文件与启用状态尚待重新核查；不将历史记录视为当前配置，不复制完整配置/节点/凭证。
+通过浏览器读取脱敏配置 `quantumult_20261202092705_redacted.conf`（Gist revision 0ec37c63eef002bc0d97deaef5a0669d0aa35ddd），确认下列公开资源在快照中启用。仅记录广告相关公开 URL，不复制完整配置、节点、证书或凭证。当前手机状态仍需真机确认。
+
+| 引用 | URL | 类型、状态 |
+|---|---|---|
+| 广告终结者 | https://raw.githubusercontent.com/Cats-Team/AdRules/main/qx.conf | filter_remote，启用 |
+| 规则修正 | https://raw.githubusercontent.com/ddgksf2013/Filter/master/Unbreak.list | filter_remote，启用，direct |
+| 通用开屏 | https://ddgksf2013.top/rewrite/StartUpAds.conf | rewrite_remote，启用 |
+| 高德 | https://github.com/ddgksf2013/Rewrite/raw/master/AdBlock/AmapAds.conf | rewrite_remote，启用 |
+| 闲鱼 | https://github.com/ddgksf2013/Rewrite/raw/master/AdBlock/GoofishAds.conf | rewrite_remote，启用 |
+| 微信小程序 | https://raw.githubusercontent.com/ddgksf2013/Rewrite/refs/heads/master/AdBlock/Applet.conf | rewrite_remote，启用 |
+| 小红书 | https://ddgksf2013.top/rewrite/XiaoHongShuAds.conf | rewrite_remote，启用 |
+| 哔哩哔哩 | https://ddgksf2013.top/rewrite/BiliBiliAds.conf | rewrite_remote，启用 |
+| 哔哩哔哩 Lite | https://ddgksf2013.top/rewrite/BiliBiliAdsLite.conf | rewrite_remote，启用；注意重叠 |
+| 网易云 | https://github.com/ddgksf2013/Rewrite/raw/master/AdBlock/NeteaseAds.conf | rewrite_remote，启用 |
+| 微博 | https://ddgksf2013.top/rewrite/WeiboEnhanced.conf | rewrite_remote，启用 |
+| 知乎 | https://ddgksf2013.top/scripts/zhihu.ads.js | rewrite_remote，启用；依赖解析器 |
+| 彩云 | https://github.com/ddgksf2013/Rewrite/raw/master/AdBlock/CaiYunAds.conf | rewrite_remote，启用 |
+| YouTube | https://github.com/ddgksf2013/Rewrite/raw/master/AdBlock/YoutubeAds.conf | rewrite_remote，启用；标注 Maasea |
+| 百度网盘净化 | https://ddgksf2013.top/scripts/bdpan.ads.js | rewrite_remote，启用；依赖解析器 |
+
+历史 filter_local 明确把 ad.12306.cn 与 sdkapp.uve.weibo.com 设为 direct，两者均在原始 AWAvenue 输出中。V2 候选把这两个精确域名加入共享 allow.txt，避免迁移时破坏原有例外；不会强制改变出口。其他第三方白名单需核查许可与语义，不直接整包引入。原 Gist 中证书校验跳过设置不复制到本项目。
 
 | 能力 | Quantumult X | FlClash / Mihomo | V2 决策 |
 |---|---|---|---|

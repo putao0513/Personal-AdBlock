@@ -29,7 +29,6 @@ HOST,ad-scope.com.cn,REJECT
 HOST,ad-sdk-config.youdao.com,REJECT
 HOST,ad-splash-tracking.hktvmall.com,REJECT
 HOST,ad-splash.hktvmall.com,REJECT
-HOST,ad.12306.cn,REJECT
 HOST,ad.51wnl.com,REJECT
 HOST,ad.api.3g.youku.com,REJECT
 HOST,ad.bn.netease.com,REJECT
@@ -705,7 +704,6 @@ HOST,sdk.markmedia.com.cn,REJECT
 HOST,sdk.mobads.adwangmai.com,REJECT
 HOST,sdk.zhangyuyidong.cn,REJECT
 HOST,sdkapi.cloooud.com,REJECT
-HOST,sdkapp.uve.weibo.com,REJECT
 HOST,sdkauth.hpplay.cn,REJECT
 HOST,sdkconfig.ad.intl.xiaomi.com,REJECT
 HOST,sdkconfig.ad.xiaomi.com,REJECT

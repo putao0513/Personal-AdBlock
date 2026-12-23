@@ -1,1 +1,6 @@
 # One exact domain or +.suffix per line; only verified false positives.
+
+# Existing QX filter_local direct exceptions, Gist revision 0ec37c6 (2026-12-02).
+# Preserve migration compatibility; do not force a routing policy.
+ad.12306.cn
+sdkapp.uve.weibo.com

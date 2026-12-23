@@ -32,4 +32,11 @@ class TestBuild(unittest.TestCase):
         self.assertEqual(parse_yaml(render_mihomo(rules)), {'ads.other.com'})
         self.assertEqual(parse_qx(render_qx(rules)), {'ads.other.com'})
 
+    def test_historical_qx_exceptions(self):
+        from build import ROOT, read_custom
+        exceptions = {'ad.12306.cn', 'sdkapp.uve.weibo.com'}
+        allow = read_custom(ROOT/'custom/allow.txt')
+        self.assertTrue(exceptions <= allow)
+        self.assertEqual(merge(exceptions, set(), allow), [])
+
 if __name__=='__main__': unittest.main()
