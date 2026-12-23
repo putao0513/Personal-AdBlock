@@ -38,3 +38,7 @@ FlClash 规则集名称 PersonalAdBlock，behavior domain，format yaml，type h
 - 离线复现：`python3 -m unittest discover -s scripts -v && python3 scripts/build.py --offline`。
 - PR 只运行离线构建校验；main 计划任务北京时间 03:37 在线更新，成功才发布两端及清单。构建失败不发布；保留原数量保护。
 - 第三方规则来源、能力边界和验收：[兼容性矩阵](docs/compatibility.md)。重写保持独立实验，[高德与其他应用](modules/README.md)。
+
+## V2.2 FlClash 开屏实验合集
+
+[一键订阅](https://raw.githubusercontent.com/putao0513/Personal-AdBlock/v2-dual-client/modules/testing/v2.1/startup-all.conf)（五款应用、八条候选）。仅用于 MITM 模块，不替代基础域名规则；保留原高德模块。[使用及回退说明](modules/testing/v2.1/README.md)。
