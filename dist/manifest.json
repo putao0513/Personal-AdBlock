@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "builder_version": "2.0.0",
+  "source": "https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Clash-No.Unwelcome.yaml",
+  "source_sha256": "f021e380455dacccb24f94f14036e0391c6f12ca626da85b3ebcef565ff60f34",
+  "upstream_count": 883,
+  "rule_count": 896,
+  "files": {
+    "adblock.yaml": {
+      "sha256": "f6b166c483700876fba70e6febbef5df6fb3b803c64f43c7574713ab2215ebf0",
+      "format": "mihomo-domain-yaml"
+    },
+    "adblock-qx.list": {
+      "sha256": "aef6dfc324194cb8f124d9d38e4fb59534c1d23f607abe25f9df0e72740b94a0",
+      "format": "quantumult-x-filter"
+    }
+  },
+  "rewrite_rules": "excluded; manual testing only"
+}
