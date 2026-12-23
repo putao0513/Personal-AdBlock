@@ -10,6 +10,7 @@ on:
     paths:
       - 'custom/**'
       - 'scripts/**'
+      - 'modules/testing/v2.1/**'
       - '.github/workflows/update.yml'
 permissions:
   contents: read
@@ -25,6 +26,7 @@ jobs:
       - name: Offline reproducible build
         run: |
           python3 -m unittest discover -s scripts -v
+          python3 scripts/build_modules.py --check
           python3 scripts/build.py --offline
           git diff --exit-code -- dist/ upstream/awavenue.yaml
   build:
@@ -39,6 +41,7 @@ jobs:
       - name: Test and build
         run: |
           python3 -m unittest discover -s scripts -v
+          python3 scripts/build_modules.py --check
           python3 scripts/build.py
       - name: Publish only validated changes
         run: |
