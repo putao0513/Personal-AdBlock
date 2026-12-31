@@ -762,6 +762,8 @@ payload:
   - 'snowflake.qq.com'
   - 'ssapi.anythinktech.com'
   - 'ssl.google-analytics.com'
+  - 'ssp-sdk-api.jiguang.cn'
+  - 'ssp-sdk-status.jiguang.cn'
   - 'ssp.cloooud.com'
   - 'stat.dongqiudi.com'
   - 'stat.y.qq.com'
